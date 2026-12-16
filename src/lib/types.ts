@@ -12,6 +12,8 @@ export interface TodoItem {
   priority: TodoPriority;
   command?: string;
   filePath?: string;
+  /** Id of a health check this todo follows. Linked todos are locked. */
+  healthCheckId?: string;
   updatedAt: string;
 }
 

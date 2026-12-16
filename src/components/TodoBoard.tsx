@@ -10,6 +10,7 @@ import {
   Plus,
   Trash2,
   Terminal,
+  Activity,
   FileCode2,
   User,
   Bot,
@@ -304,8 +305,13 @@ export function TodoBoard({ todos, onCycleStatus, onAdd, onDelete }: Props) {
                 <div className="flex items-start gap-3.5">
                   <button
                     onClick={() => onCycleStatus(todo)}
-                    title="Click to cycle: To Do → In Progress → Done"
-                    className="mt-0.5 shrink-0 transition hover:scale-105"
+                    disabled={Boolean(todo.healthCheckId)}
+                    title={
+                      todo.healthCheckId
+                        ? "Set by the System Health scan"
+                        : "Click to cycle: To Do → In Progress → Done"
+                    }
+                    className="mt-0.5 shrink-0 transition enabled:hover:scale-105 disabled:cursor-not-allowed"
                   >
                     {todo.status === "done" ? (
                       <CheckCircle2 className="h-5 w-5 text-emerald-400" />
@@ -335,6 +341,14 @@ export function TodoBoard({ todos, onCycleStatus, onAdd, onDelete }: Props) {
                       >
                         {todo.priority}
                       </span>
+                      {todo.healthCheckId && (
+                        <span
+                          title={`Follows the "${todo.healthCheckId}" health check`}
+                          className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300"
+                        >
+                          <Activity className="h-3 w-3" /> Synced from health
+                        </span>
+                      )}
                       <span className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-[11px] text-zinc-400">
                         {todo.owner === "user" ? (
                           <>

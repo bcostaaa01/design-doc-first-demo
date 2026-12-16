@@ -8,6 +8,7 @@
     "status": "done",
     "priority": "high",
     "filePath": "~\\.config\\opencode\\opencode.json",
+    "healthCheckId": "opencode-json",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
@@ -19,6 +20,7 @@
     "status": "todo",
     "priority": "high",
     "command": "[Environment]::SetEnvironmentVariable('MISTRAL_API_KEY', 'YOUR_KEY_HERE', 'User')",
+    "healthCheckId": "mistral-api-key",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
@@ -41,6 +43,7 @@
     "status": "done",
     "priority": "high",
     "filePath": "~\\.config\\opencode\\AGENTS.md",
+    "healthCheckId": "agents-md",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
@@ -63,6 +66,7 @@
     "status": "done",
     "priority": "medium",
     "filePath": "~\\.config\\opencode\\scripts",
+    "healthCheckId": "helper-scripts",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
@@ -74,6 +78,7 @@
     "status": "done",
     "priority": "medium",
     "filePath": "~\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+    "healthCheckId": "pwsh-profile",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
@@ -96,6 +101,7 @@
     "status": "done",
     "priority": "medium",
     "command": "opencode mcp list",
+    "healthCheckId": "playwright-cache",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
@@ -107,6 +113,7 @@
     "status": "done",
     "priority": "medium",
     "filePath": "~\\.config\\opencode\\commands",
+    "healthCheckId": "commands",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
@@ -118,6 +125,7 @@
     "status": "todo",
     "priority": "low",
     "command": "winget install BurntSushi.ripgrep.MSVC sharkdp.fd jqlang.jq",
+    "healthCheckId": "fast-cli-tools",
     "updatedAt": "2026-11-20T12:17:00Z"
   },
   {
