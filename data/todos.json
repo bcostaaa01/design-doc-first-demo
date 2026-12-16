@@ -1,0 +1,145 @@
+[
+  {
+    "id": "p1-opencode-json",
+    "title": "Configure Mistral API & multi-model routing in opencode.json",
+    "description": "Set up https://api.mistral.ai/v1 provider, Codestral default build agent, Mistral Large planner, Mistral Medium architect, and Mistral Small subagents/compaction while preserving existing plugins and MCPs.",
+    "pillar": 1,
+    "owner": "agent",
+    "status": "done",
+    "priority": "high",
+    "filePath": "~\\.config\\opencode\\opencode.json",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p1-mistral-key",
+    "title": "Set MISTRAL_API_KEY in Windows User environment",
+    "description": "Create an API key at console.mistral.ai, persist MISTRAL_API_KEY locally, then open a fresh terminal (or click Re-scan on the System Health tab).",
+    "pillar": 1,
+    "owner": "user",
+    "status": "todo",
+    "priority": "high",
+    "command": "[Environment]::SetEnvironmentVariable('MISTRAL_API_KEY', 'YOUR_KEY_HERE', 'User')",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p1-billing-cap",
+    "title": "Configure €100/mo workspace spending limit in Mistral Console",
+    "description": "Enable billing alerts at €50 / €80 and a hard €100 monthly limit inside La Plateforme (https://console.mistral.ai) so runaway loops cannot exceed budget.",
+    "pillar": 1,
+    "owner": "user",
+    "status": "todo",
+    "priority": "high",
+    "command": "oc-open https://console.mistral.ai",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p2-agents-md",
+    "title": "Create global ~/.config/opencode/AGENTS.md",
+    "description": "Authored compact, prompt-cache-friendly global rules covering Plan-first vs Build-first, git hygiene, Windows/WSL awareness, zero-filler output, and Two-Tier Playwright.",
+    "pillar": 2,
+    "owner": "agent",
+    "status": "done",
+    "priority": "high",
+    "filePath": "~\\.config\\opencode\\AGENTS.md",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p3-permissions",
+    "title": "Apply safe V2 permission guardrails in opencode.json",
+    "description": "Allowed standard dev/git/test commands, set ask before destructive ops (rm -rf, force-push, reset --hard, .env reads), denied private keys and force-push to main/master.",
+    "pillar": 3,
+    "owner": "agent",
+    "status": "done",
+    "priority": "high",
+    "filePath": "~\\.config\\opencode\\opencode.json",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p3-helper-scripts",
+    "title": "Install Windows OS helper scripts & PATH shims",
+    "description": "Generated oc-open, oc-ports, oc-svc, oc-budget, and oc-workstation in ~/.config/opencode/scripts/ with .cmd shims in ~/.local/bin/ (verified on PATH).",
+    "pillar": 3,
+    "owner": "agent",
+    "status": "done",
+    "priority": "medium",
+    "filePath": "~\\.config\\opencode\\scripts",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p3-pwsh-profile",
+    "title": "Configure PowerShell 7 profile (oc, ocp, ocb, ocq, oc-hub aliases + completions)",
+    "description": "Created Microsoft.PowerShell_profile.ps1 with OpenCode aliases, Hub launcher, and pwsh tab completions.",
+    "pillar": 3,
+    "owner": "agent",
+    "status": "done",
+    "priority": "medium",
+    "filePath": "~\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p4-mcp-scoping",
+    "title": "Scope Playwright & Windows-Desktop MCPs to dedicated subagents",
+    "description": "Preserved @playwright/mcp and windows-desktop MCPs, denied them globally on build/plan/explore turns to save schema tokens, and enabled them on @qa and @desktop.",
+    "pillar": 4,
+    "owner": "agent",
+    "status": "done",
+    "priority": "high",
+    "filePath": "~\\.config\\opencode\\opencode.json",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p4-playwright-verify",
+    "title": "Verify MCP server registration & agent routing via OpenCode CLI",
+    "description": "Verified via `opencode reload`, `opencode debug agents` (10 agents routed to Mistral), and `opencode mcp list` (playwright + windows-desktop).",
+    "pillar": 4,
+    "owner": "agent",
+    "status": "done",
+    "priority": "medium",
+    "command": "opencode mcp list",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p5-commands",
+    "title": "Install global OpenCode slash commands (/plan-feature, /commit, /e2e, /review, /budget)",
+    "description": "Created all 5 reusable markdown prompt commands in ~/.config/opencode/commands/.",
+    "pillar": 5,
+    "owner": "agent",
+    "status": "done",
+    "priority": "medium",
+    "filePath": "~\\.config\\opencode\\commands",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p5-optional-cli",
+    "title": "Install fast search CLI tools (ripgrep, fd, jq) via winget",
+    "description": "Speeds up local repo search and JSON filtering for both you and OpenCode subagents.",
+    "pillar": 5,
+    "owner": "user",
+    "status": "todo",
+    "priority": "low",
+    "command": "winget install BurntSushi.ripgrep.MSVC sharkdp.fd jqlang.jq",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "p5-workspace-layout",
+    "title": "Create clean ~\\dev project root & launch workstation panes",
+    "description": "Standardize active repos under dev/apps, dev/packages, dev/sandbox and test oc-workstation in Windows Terminal.",
+    "pillar": 5,
+    "owner": "user",
+    "status": "todo",
+    "priority": "low",
+    "command": "New-Item -ItemType Directory -Force ~\\dev\\apps, ~\\dev\\packages, ~\\dev\\sandbox; oc-workstation ~\\dev",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  },
+  {
+    "id": "setup-dry-run",
+    "title": "Run live Mistral dry-run prompt after adding MISTRAL_API_KEY",
+    "description": "Open a fresh PowerShell 7 window and test a cheap small-model run to confirm end-to-end Mistral API connectivity.",
+    "pillar": 0,
+    "owner": "user",
+    "status": "todo",
+    "priority": "high",
+    "command": "opencode run --agent explore \"List the top-level files in this workspace in 3 bullets\"",
+    "updatedAt": "2026-11-20T12:17:00Z"
+  }
+]
