@@ -5,6 +5,7 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import type { HealthCheck, HealthResponse } from "@/lib/types";
+import { syncTodosFile } from "@/lib/todoStore";
 
 const execFileAsync = promisify(execFile);
 
@@ -227,6 +228,8 @@ export async function GET() {
         : `Installed: ${fastTools.join(", ") || "none"} — recommended for faster searches`,
     fixCommand: "winget install BurntSushi.ripgrep.MSVC sharkdp.fd jqlang.jq",
   });
+
+  await syncTodosFile(checks);
 
   const passed = checks.filter((c) => c.ok).length;
   const payload: HealthResponse = {

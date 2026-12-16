@@ -37,11 +37,13 @@ export default function HomePage() {
       if (res.ok) {
         const data = (await res.json()) as HealthResponse;
         setHealth(data);
+        // The scan may have moved health-linked todos.
+        await loadTodos();
       }
     } finally {
       setLoadingHealth(false);
     }
-  }, []);
+  }, [loadTodos]);
 
   useEffect(() => {
     void loadTodos();
@@ -49,6 +51,7 @@ export default function HomePage() {
   }, [loadTodos, loadHealth]);
 
   async function handleCycleStatus(todo: TodoItem) {
+    if (todo.healthCheckId) return;
     const nextStatus = NEXT_STATUS[todo.status];
     setTodos((prev) =>
       prev.map((t) => (t.id === todo.id ? { ...t, status: nextStatus } : t))

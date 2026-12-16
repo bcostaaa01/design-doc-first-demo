@@ -1,23 +1,6 @@
 import { NextResponse } from "next/server";
-import fs from "node:fs/promises";
-import path from "node:path";
 import type { TodoItem } from "@/lib/types";
-
-const DATA_PATH = path.join(process.cwd(), "data", "todos.json");
-
-async function readTodos(): Promise<TodoItem[]> {
-  try {
-    const raw = await fs.readFile(DATA_PATH, "utf8");
-    return JSON.parse(raw) as TodoItem[];
-  } catch {
-    return [];
-  }
-}
-
-async function writeTodos(todos: TodoItem[]): Promise<void> {
-  await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
-  await fs.writeFile(DATA_PATH, JSON.stringify(todos, null, 2) + "\n", "utf8");
-}
+import { readTodos, writeTodos } from "@/lib/todoStore";
 
 export async function GET() {
   const todos = await readTodos();
@@ -56,6 +39,13 @@ export async function PATCH(req: Request) {
   const idx = todos.findIndex((t) => t.id === body.id);
   if (idx === -1) {
     return NextResponse.json({ error: "todo not found" }, { status: 404 });
+  }
+  const current = todos[idx];
+  if (current.healthCheckId && body.status !== undefined && body.status !== current.status) {
+    return NextResponse.json(
+      { error: "status of a health-linked todo is set by the health scan" },
+      { status: 409 }
+    );
   }
   todos[idx] = {
     ...todos[idx],
